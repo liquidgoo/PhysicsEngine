@@ -1,8 +1,10 @@
+
 FROM ubuntu
 ARG PROJ_DIR="sample"
 ARG CONAN_PROFILES="${PROJ_DIR}/conan_profiles/"
 
-ENV PROJ_DIR="${PROJ_DIR}" \
+ENV PATH="${PATH}:/root/.local/bin" \
+    PROJ_DIR="${PROJ_DIR}" \
     CONAN_PROFILES="${CONAN_PROFILES}"
 
 WORKDIR ${PROJ_DIR}
@@ -20,6 +22,7 @@ RUN echo "[Docker] Stage: update & install toolchain" && \
     gcc-mingw-w64-x86-64 \
     g++-mingw-w64-x86-64 \
     gdb-mingw-w64 \
+    wine64 wine-binfmt \
     cmake ninja-build make \
     git python3 python3-pip \
     clang-format clang-tidy && \
