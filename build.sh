@@ -115,10 +115,10 @@ echo "[build.sh] Creating build directory 'build'"
 mkdir -p build
 
 if ! is_profile_exists $CONAN_PROFILE; then
-  if is_profile_exists "${CONAN_PROFILES}/${CONAN_PROFILE}"; then
-  CONAN_PROFILE="${CONAN_PROFILES}/${CONAN_PROFILE}"
+  if is_profile_exists "{$CONAN_PROFILES}/${CONAN_PROFILE}"; then
+  CONAN_PROFILE="{$CONAN_PROFILES}/${CONAN_PROFILE}"
   else
-    if is_profile_exists "~/.conan2/profiles/${CONAN_PROFILE}"; then
+    if is_profile_exists "~/.conan2/profiles/{$CONAN_PROFILE}"; then
       CONAN_PROFILE="~/.conan2/profiles/${CONAN_PROFILE}"
     else
       echo "[build.sh] Aborting"
